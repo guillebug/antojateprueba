@@ -19,20 +19,19 @@
       max-width: 760px; margin: 0 auto; padding: 40px 34px;
       box-shadow: 0 8px 28px rgba(50, 130, 70, 0.07);
     }
+    @media (max-width: 520px) { .card { padding: 28px 20px; } }
     .head { text-align: center; margin-bottom: 10px; }
     .head img { width: 60px; height: 60px; }
-    .head .brand {
-      font-family: Georgia, 'Times New Roman', serif; font-size: 21px;
-      color: #22201C; margin: 8px 0 0; letter-spacing: -0.3px;
-    }
     h1 {
       font-family: Georgia, 'Times New Roman', serif; font-size: 29px;
       color: #22201C; letter-spacing: -0.5px; line-height: 1.25;
       text-align: center; margin: 10px 0 4px;
     }
+    .meta { text-align: center; font-size: 13px; color: #8A8270; margin: 0 0 18px; }
     h2 {
       font-family: Georgia, 'Times New Roman', serif; font-size: 20px;
       color: #22201C; margin: 30px 0 8px; letter-spacing: -0.3px;
+      scroll-margin-top: 16px;
     }
     h3 { font-size: 15px; color: #2C5E3B; margin: 20px 0 6px; }
     p, li { font-size: 15px; color: #55503F; }
@@ -41,10 +40,21 @@
     a { color: #328246; font-weight: 600; }
     strong { color: #3A372F; }
     hr { border: none; border-top: 1px solid #EFEAE0; margin: 26px 0; }
-    table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; display: block; overflow-x: auto; }
-    th, td { border: 1px solid #E8E2D6; padding: 8px 12px; text-align: left; color: #55503F; }
-    th { background: #F7F3EA; color: #22201C; }
-    em { color: #6B6558; }
+    .resumen {
+      background: #EEF5EF; border: 1px solid #D5E6D8; border-radius: 14px;
+      padding: 16px 20px; margin: 18px 0;
+    }
+    .resumen h2 { margin-top: 0; font-size: 18px; }
+    .resumen li { color: #3A372F; }
+    .aviso {
+      background: #FFF6E5; border-left: 4px solid #D9961F; border-radius: 0 10px 10px 0;
+      padding: 12px 16px; margin: 14px 0;
+    }
+    .aviso p { margin: 4px 0; color: #4A4230; }
+    .indice { columns: 2; column-gap: 24px; padding-left: 20px; font-size: 14px; }
+    .indice li { font-size: 14px; margin: 3px 0; break-inside: avoid; }
+    .indice a { font-weight: 500; }
+    @media (max-width: 520px) { .indice { columns: 1; } }
     .foot { text-align: center; font-size: 12px; color: #A39B8B; margin-top: 22px; }
     .foot a { color: #A39B8B; }
   </style>
@@ -54,170 +64,216 @@
     <div class="head">
       <a href="/"><img src="logo.png" alt="Antójate"></a>
     </div>
-<h1>Términos y Condiciones — Antójate</h1>
-<p><strong>Última actualización:</strong> 26 de agosto de 2026</p>
-<p>Al usar <strong>Antójate</strong>, aceptas estos términos. Por favor léelos.</p>
-<hr />
-<h2>1. Qué es Antójate</h2>
-<p>Antójate es una aplicación móvil que usa <strong>inteligencia artificial</strong> para identificar ingredientes en fotos que envías (o en lo que escribes) y generar recetas sugeridas.</p>
-<p><strong>Operada por:</strong> Antójate
-<strong>Contacto:</strong> hola.antojate@gmail.com
-<strong>País de origen:</strong> Chile</p>
-<hr />
-<h2>2. Cuenta</h2>
+
+<h1>Términos y Condiciones</h1>
+<p class="meta">Versión 10 · Última actualización: 29 de noviembre de 2026</p>
+
+<p>Estos términos son el acuerdo entre tú y Antójate. Al crear tu cuenta y marcar la casilla de aceptación, aceptas estos Términos y nuestra <a href="/privacidad">Política de Privacidad</a>. Guardamos registro de la fecha y la versión que aceptaste. Puedes leer, guardar o imprimir esta página cuando quieras en antojate.cl/terminos.</p>
+
+<div class="resumen">
+<h2>Lo más importante, en simple</h2>
 <ul>
-<li>Necesitas una cuenta para usar Antójate.</li>
-<li>Eres responsable de mantener segura tu contraseña.</li>
-<li>Una persona = una cuenta. No crees cuentas múltiples.</li>
-<li>Si descubres uso no autorizado de tu cuenta, avísanos de inmediato.</li>
+<li><strong>Las recetas las hace una IA y pueden equivocarse.</strong> Revisa siempre los ingredientes, sobre todo si tienes alergias o celiaquía.</li>
+<li><strong>Tus fotos y textos</strong> se envían a Anthropic solo para leer los ingredientes y crear tu receta. No las guardamos, y Anthropic no las usa para entrenar su IA.</li>
+<li><strong>Antójate es para mayores de 18 años.</strong> Una persona, una cuenta.</li>
+<li><strong>Premium es mensual</strong> ($2.990 al mes). Se paga y se cancela en Google Play.</li>
+<li><strong>Puedes borrar tu cuenta</strong> cuando quieras desde Mi cuenta. Si tienes Premium, cancélalo antes en Google Play.</li>
 </ul>
+<p>El detalle está en las secciones de abajo.</p>
+</div>
+
+<ol class="indice">
+<li><a href="#s1">Qué es Antójate</a></li>
+<li><a href="#s2">Tu cuenta</a></li>
+<li><a href="#s3">Qué puedes y qué no puedes hacer</a></li>
+<li><a href="#s4">Plan gratuito y Premium</a></li>
+<li><a href="#s5">Recetas, alergias y seguridad</a></li>
+<li><a href="#s6">Contenido generado por IA</a></li>
+<li><a href="#s7">Propiedad intelectual</a></li>
+<li><a href="#s8">Suspensión de cuentas</a></li>
+<li><a href="#s9">Disponibilidad del servicio</a></li>
+<li><a href="#s10">Límites de nuestra responsabilidad</a></li>
+<li><a href="#s11">Cambios en estos términos</a></li>
+<li><a href="#s12">Ley aplicable y reclamos</a></li>
+<li><a href="#s13">Otras reglas</a></li>
+<li><a href="#s14">Contacto</a></li>
+</ol>
+
 <hr />
-<h2>3. Uso aceptable</h2>
-<p>✅ <strong>Puedes:</strong>
-- Usar Antójate para uso personal y no comercial
-- Compartir recetas con familia y amigos
-- Usar las imágenes generadas en tus redes sociales</p>
-<p>❌ <strong>No puedes:</strong>
-- Revender, redistribuir o lucrar comercialmente con las recetas generadas
-- Hacer scraping o ingeniería inversa de la app
-- Usar Antójate para actividades ilegales
-- Intentar romper o sobrecargar nuestros servidores
-- Crear cuentas falsas o suplantar identidad
-- Subir fotos que no sean tuyas o que infrinjan derechos de autor</p>
+<h2 id="s1">1. Qué es Antójate</h2>
+<p>Antójate es una aplicación móvil que usa <strong>inteligencia artificial</strong> para identificar ingredientes en una foto que envías (o en lo que escribes) y sugerirte recetas.</p>
+<ul>
+<li><strong>Operada por:</strong> Guillermo Rojas, Chile</li>
+<li><strong>Contacto:</strong> <a href="mailto:hola.antojate@gmail.com">hola.antojate@gmail.com</a></li>
+</ul>
+
 <hr />
-<h2>4. Plan gratuito y Premium</h2>
+<h2 id="s2">2. Tu cuenta</h2>
+<ul>
+<li>Necesitas una cuenta para usar Antójate, y eres responsable de mantener segura tu contraseña.</li>
+<li><strong>Edad mínima: 18 años.</strong> Al crear tu cuenta declaras tener al menos 18 años. Si detectamos una cuenta de una persona menor de edad, la eliminaremos junto con sus datos.</li>
+<li><strong>Una persona, una cuenta.</strong> No puedes crear ni usar varias cuentas (en el mismo teléfono o en distintos) para obtener más funciones o más cuota gratis de la que te corresponde. Si lo detectamos, podemos suspender todas las cuentas involucradas sin previo aviso (ver <a href="#s8">sección 8</a>).</li>
+<li><strong>Un teléfono a la vez.</strong> Tu sesión queda activa en un solo dispositivo. Si entras en otro teléfono, la sesión anterior se cierra sola.</li>
+<li>Si crees que alguien está usando tu cuenta sin permiso, avísanos de inmediato.</li>
+</ul>
+
+<hr />
+<h2 id="s3">3. Qué puedes y qué no puedes hacer</h2>
+<h3>✅ Puedes</h3>
+<ul>
+<li>Usar la app para tus propios antojos y cocinar con las recetas, <strong>incluso para vender los platos que prepares</strong>.</li>
+<li>Compartir recetas e imágenes con tu familia, amigos y en redes sociales. Si mencionas a Antójate, nos encantará, pero no es obligatorio.</li>
+</ul>
+<h3>❌ No puedes</h3>
+<ul>
+<li>Revender o redistribuir las recetas de Antójate como un producto propio (por ejemplo, en libros, apps o bases de datos), ni copiar el catálogo de forma masiva.</li>
+<li>Extraer datos de la app de forma automática (scraping) ni intentar descifrar su código.</li>
+<li>Intentar romper, saturar o atacar nuestros servidores.</li>
+<li>Intentar engañar a la IA con instrucciones escondidas en fotos o textos, o usarla para crear contenido ofensivo o peligroso.</li>
+<li>Subir fotos que no sean tuyas o que infrinjan derechos de autor.</li>
+<li>Crear cuentas falsas, hacerte pasar por otra persona, o prestar o compartir tu cuenta.</li>
+<li>Usar Antójate para cualquier actividad ilegal.</li>
+</ul>
+
+<hr />
+<h2 id="s4">4. Plan gratuito y Premium</h2>
 <h3>Gratuito</h3>
 <ul>
-<li><strong>1 antojo IA al día</strong> (con la cámara o la galería)</li>
-<li><strong>Catálogo de recetas completo y gratis</strong>: mirar, abrir y cocinar las recetas del feed, con su paso a paso, sin límite diario</li>
-<li>Historial con tus antojos más recientes, hasta <strong>9 recetas guardadas</strong> entre favoritos y listas, y hasta <strong>3 listas personalizadas</strong>. Lo que exceda el límite del historial no se elimina: queda oculto y vuelve a estar disponible con Premium.</li>
+<li><strong>1 antojo con IA al día</strong> (con la cámara o la galería, 1 foto por antojo).</li>
+<li><strong>Catálogo de recetas completo y gratis:</strong> puedes mirar, abrir y cocinar las recetas del feed, paso a paso, sin límite diario.</li>
+<li>Historial con tus antojos más recientes, hasta <strong>9 recetas guardadas</strong> entre favoritos y listas, y hasta <strong>3 listas</strong>. Lo que pase ese límite no se borra: queda oculto y vuelve a aparecer si te pasas a Premium.</li>
 </ul>
-<h3>Premium (desde $2.990 CLP / mes)</h3>
+<p><strong>Cuota gratis por teléfono.</strong> Para evitar abusos, la cuota gratis del día puede contarse por cuenta y también por teléfono. Si en un teléfono ya se usó la cuota gratis del día, otras cuentas gratuitas en ese mismo teléfono podrían verla agotada hasta el día siguiente. Premium no se ve afectado.</p>
+
+<h3>Premium ($2.990 CLP al mes)</h3>
 <ul>
-<li><strong>Antojos IA sin límites</strong></li>
-<li><strong>Historial completo, recetas guardadas y listas sin límite</strong></li>
-<li><strong>Planificador semanal</strong> con recordatorios</li>
-<li>Funciones exclusivas adicionales que se indican dentro de la app</li>
+<li>Antojos con IA sin tope, con hasta 5 fotos por antojo.</li>
+<li>Historial completo con búsqueda, y recetas guardadas y listas sin límite.</li>
+<li>Planificador semanal con recordatorios y lista de compras automática.</li>
+<li>Otras funciones exclusivas que se indican dentro de la app.</li>
 </ul>
-<p>Los cupos y funciones exactas de cada plan pueden ajustarse; la versión
-vigente es siempre la que se muestra dentro de la app al momento de usarla.</p>
-<h3>Sobre el cobro de Premium</h3>
+<p><strong>Es una suscripción mensual.</strong> Cada período dura un mes desde el día en que lo contratas. No existe un plan vitalicio ni "para siempre". Si cancelas, mantienes Premium hasta que termine el mes ya pagado y después vuelves al plan gratuito.</p>
+<p><strong>Precio.</strong> $2.990 CLP al mes es el precio vigente en esta versión. El precio que vale siempre es el que ves en Google Play antes de pagar, que puede incluir impuestos según tu país.</p>
+<p><strong>¿Qué significa "sin tope"?</strong> Premium no tiene un límite comercial: está pensado para una persona que cocina para sí y su familia. Para proteger el servicio de bots y uso automatizado, existe un límite técnico diario muy por sobre lo que usa cualquier persona. Si lo alcanzas, el servicio puede limitarse hasta el día siguiente y, si el uso sostenido parece abuso, podemos contactarte para revisarlo.</p>
+<p><strong>Cambios en los planes.</strong> Los cupos y funciones pueden ajustarse; lo vigente es siempre lo que muestra la app. Si un cambio reduce los beneficios de Premium, te avisaremos antes, no se aplicará al mes que ya pagaste y podrás cancelar.</p>
+
+<h3>Pagos, cancelación y reembolsos</h3>
 <ul>
-<li>Los pagos se procesan a través de <strong>Google Play Billing</strong>, no por nosotros.</li>
-<li>La suscripción se renueva automáticamente cada mes hasta que la canceles.</li>
-<li>Puedes cancelar en cualquier momento desde <strong>Google Play → Suscripciones</strong>.</li>
-<li>No hay reembolsos por períodos parcialmente usados, salvo que la ley local lo exija.</li>
-<li>Si cambiamos el precio, te avisaremos al menos 30 días antes con opción de cancelar.</li>
+<li>Los pagos los procesa <strong>Google Play</strong>, no nosotros. Nunca vemos los datos de tu tarjeta.</li>
+<li>La suscripción <strong>se renueva sola cada mes</strong> mientras no la canceles.</li>
+<li>Puedes cancelar cuando quieras en <strong>Google Play → Pagos y suscripciones → Suscripciones</strong>.</li>
+<li><strong>Borrar tu cuenta en Antójate no cancela tu suscripción en Google Play.</strong> Cancélala antes de borrar tu cuenta para que no se te siga cobrando.</li>
+<li>Los reembolsos y el derecho a retracto se rigen por la ley chilena y por las políticas de Google Play. No devolvemos períodos usados en parte, salvo que la ley lo exija.</li>
+<li>Si cambiamos el precio, te avisaremos <strong>al menos 30 días antes</strong> y podrás cancelar.</li>
+<li>Si algún día cerramos Antójate, te avisaremos con anticipación y gestionaremos la devolución proporcional del tiempo Premium pagado que no alcanzaste a usar.</li>
 </ul>
+
+<h3>Premium de regalo, pruebas y beta</h3>
+<ul>
+<li>Podemos regalar Premium por un tiempo (por ejemplo, en una beta o promoción). Termina en la fecha indicada, sin cobro y sin que tengas que hacer nada. No se convierte en una suscripción pagada.</li>
+<li>Si participas en una beta, aceptas que puede haber errores, que algunas funciones cambien o desaparezcan, y que podamos reiniciar datos de prueba avisándote antes.</li>
+<li>Podemos usar tus comentarios y sugerencias para mejorar la app, sin obligación de pago ni de mencionarte.</li>
+</ul>
+
 <hr />
-<h2>5. Las recetas son sugerencias, no consejos profesionales</h2>
-<p>⚠️ <strong>Importante</strong>:</p>
+<h2 id="s5">5. Recetas, alergias y seguridad</h2>
+<div class="aviso">
+<p><strong>⚠️ Las recetas son sugerencias, no consejos profesionales.</strong></p>
+<p>Las crea una inteligencia artificial y pueden tener errores. Antójate no reemplaza a un médico, nutricionista ni chef profesional.</p>
+</div>
 <ul>
-<li>Las recetas son <strong>generadas por inteligencia artificial</strong> y pueden tener errores</li>
-<li><strong>Verifica siempre los tiempos de cocción</strong> y temperaturas según tu equipo</li>
-<li>Si tienes <strong>alergias o restricciones médicas</strong>, valida cada ingrediente personalmente</li>
-<li><strong>No somos responsables</strong> por reacciones alérgicas, intoxicaciones, o problemas de salud derivados de las recetas</li>
-<li><strong>Antójate no sustituye</strong> la consulta con un nutricionista, médico o chef profesional</li>
-<li><strong>Cocina con responsabilidad</strong>: maneja cuchillos, fuego y alimentos crudos con cuidado</li>
+<li><strong>Revisa los tiempos y temperaturas</strong> de cocción según tu cocina y tus equipos.</li>
+<li><strong>Alergias:</strong> la IA puede no reconocer todos los ingredientes de una foto, incluidos posibles alérgenos. Revisa siempre la lista completa de ingredientes antes de cocinar, no solo lo que la IA detectó.</li>
+<li><strong>Las preferencias no son una garantía.</strong> Opciones como "evito el gluten", "vegana" o "vegetariana" orientan a la IA, pero no aseguran que una receta esté libre de gluten ni de ningún alérgeno. Si tienes celiaquía, alergias o intolerancias, revisa cada ingrediente y las etiquetas de los productos.</li>
+<li><strong>Tu seguridad en la cocina es tu responsabilidad.</strong> El manejo de cuchillos, fuego, aceite caliente, electrodomésticos y alimentos crudos depende de tu cuidado y experiencia.</li>
+<li><strong>Si vendes lo que cocinas,</strong> eres responsable de revisar ingredientes y alérgenos y de cumplir las normas sanitarias que correspondan.</li>
 </ul>
+<p>En la máxima medida que permite la ley, Antójate no es responsable por reacciones alérgicas, intoxicaciones, quemaduras, cortes u otros accidentes o problemas de salud ocurridos al preparar o comer una receta.</p>
+
 <hr />
-<h2>6. Contenido generado por IA</h2>
+<h2 id="s6">6. Contenido generado por IA</h2>
 <ul>
-<li>Las recetas son generadas por modelos de IA (Claude, de Anthropic).</li>
-<li>Las <strong>fotografías de los platos son referenciales</strong>: pueden provenir de bancos de imágenes o ser generadas por IA (OpenAI). El plato que cocines puede verse distinto.</li>
-<li>Pueden ocurrir errores: ingredientes mal identificados, recetas extrañas, etc.</li>
-<li>Si recibes una receta claramente errónea, <strong>avísanos</strong> para mejorar la IA.</li>
-<li>La calidad de la IA puede variar según la foto, iluminación y claridad.</li>
+<li>Las recetas las genera la IA <strong>Claude, de Anthropic</strong>.</li>
+<li>Las fotos de los platos son <strong>referenciales y generadas por IA (OpenAI)</strong>. Tu plato puede verse distinto.</li>
+<li>La IA puede equivocarse: confundir ingredientes o proponer recetas extrañas. La calidad depende también de la foto, la luz y la claridad.</li>
+<li>Las recetas que la IA crea a partir de tu foto o texto pueden sumarse, después de revisarlas, a nuestro catálogo para sugerirlas a otras personas. Van <strong>sin tu nombre, sin tu correo y sin tus fotos</strong>.</li>
+<li>Si ves una receta errónea o contenido ofensivo, avísanos a <a href="mailto:hola.antojate@gmail.com">hola.antojate@gmail.com</a> para corregirlo.</li>
 </ul>
+
 <hr />
-<h2>7. Propiedad intelectual</h2>
+<h2 id="s7">7. Propiedad intelectual</h2>
 <ul>
-<li><strong>Antójate (nombre, logo, diseño)</strong> es propiedad nuestra.</li>
-<li><strong>Las recetas generadas</strong> son tuyas para uso personal.</li>
-<li><strong>Las fotos que subes</strong> son tuyas. No las usamos para nada más allá de generar tu receta.</li>
-<li><strong>El código de la app</strong> es propietario y no puedes copiarlo, modificarlo o redistribuirlo.</li>
+<li>El nombre, el logo, el diseño y el código de Antójate son nuestros. No puedes copiarlos, modificarlos ni redistribuirlos.</li>
+<li><strong>Las recetas que generes puedes usarlas libremente</strong>, incluso para cocinar y vender platos. A la vez, nos das permiso gratuito y permanente para usar el texto de esas recetas dentro de Antójate, incluido el catálogo. Nunca usamos tus fotos ni tus datos personales para eso.</li>
+<li><strong>Tus fotos son tuyas.</strong> Al enviarlas nos autorizas solo a procesarlas (incluido enviarlas a nuestro proveedor de IA) para crear tu receta. No las guardamos ni las usamos para nada más.</li>
 </ul>
-<h3>Reclamos por derechos de autor y retiro de contenido</h3>
-<p>Trabajamos para que todas las imágenes de la app sean generadas por IA o
-provengan de bancos de imágenes con licencia. Si aun así crees que algún
-contenido de Antójate infringe tus derechos de autor, escríbenos a
-<strong>hola.antojate@gmail.com</strong> indicando:</p>
-<ol>
-<li>Qué obra es tuya y cómo acreditas ser el titular (o su representante)</li>
-<li>Dónde aparece dentro de la app (pantalla, nombre de la receta, idealmente un pantallazo)</li>
-<li>Tus datos de contacto</li>
-<li>Una declaración de buena fe de que el uso no está autorizado por ti ni por la ley</li>
-</ol>
-<p>Revisamos todo reclamo y, si corresponde, <strong>retiramos el contenido dentro de
-7 días hábiles</strong>. Las fotos que sube cada usuario son responsabilidad de
-quien las sube (ver sección 3); las infracciones reiteradas son causal de
-suspensión de la cuenta (ver sección 8).</p>
+<h3>Reclamos por derechos de autor</h3>
+<p>Las imágenes de la app son generadas por IA. Si aun así crees que algún contenido de Antójate infringe tus derechos de autor, escríbenos a <a href="mailto:hola.antojate@gmail.com">hola.antojate@gmail.com</a> contándonos qué obra es tuya, dónde aparece en la app (idealmente con un pantallazo) y tus datos de contacto. Revisamos cada reclamo, te respondemos y, si corresponde, retiramos el contenido.</p>
+<p>Las fotos que sube cada usuario son responsabilidad de quien las sube. Infringir derechos de autor de forma repetida es motivo de suspensión.</p>
+
 <hr />
-<h2>8. Suspensión de cuentas</h2>
+<h2 id="s8">8. Suspensión de cuentas</h2>
 <p>Podemos suspender o cerrar tu cuenta si:</p>
 <ul>
-<li>Violas estos términos</li>
-<li>Detectamos uso fraudulento o malicioso</li>
-<li>No pagas tu suscripción Premium (vuelves automáticamente a Free)</li>
-<li>La cuenta lleva más de 24 meses sin actividad</li>
+<li>No cumples estos términos.</li>
+<li>Detectamos uso fraudulento o malicioso.</li>
+<li>Tu cuenta lleva más de 24 meses sin uso. En ese caso te avisaremos por email al menos 30 días antes, y al cerrarla se borran tus datos según la Política de Privacidad.</li>
 </ul>
+<p><strong>Si un pago de Premium falla,</strong> tu cuenta vuelve sola al plan gratuito. Eso no es una suspensión.</p>
+<p><strong>Reembolsos.</strong> Si suspendemos tu cuenta por no cumplir estos términos, no devolvemos el mes de Premium en curso, salvo que la ley lo exija.</p>
+<p><strong>Si crees que fue un error,</strong> escríbenos a <a href="mailto:hola.antojate@gmail.com">hola.antojate@gmail.com</a> explicando tu caso. Revisamos cada suspensión a mano y, si corresponde, reactivamos tu cuenta.</p>
+
 <hr />
-<h2>9. Disponibilidad del servicio</h2>
+<h2 id="s9">9. Disponibilidad del servicio</h2>
 <ul>
-<li>Hacemos lo mejor para mantener Antójate funcionando 24/7.</li>
-<li>Pero <strong>no garantizamos disponibilidad ininterrumpida</strong>: puede haber caídas por mantenimiento, problemas técnicos o de terceros (Anthropic, Supabase, Railway).</li>
-<li>No somos responsables por pérdidas indirectas (ej: "no pude cocinar porque la app no funcionaba").</li>
+<li>Hacemos lo posible para que Antójate funcione siempre, pero <strong>no podemos garantizar que nunca falle</strong>. Puede haber caídas por mantenimiento, problemas técnicos o fallas de los servicios que usamos (como Anthropic, OpenAI, Supabase, Railway, Google Play o RevenueCat).</li>
+<li>Tampoco respondemos por fallas causadas por hechos fuera de nuestro control, como cortes de internet o de luz, desastres naturales o decisiones de autoridades.</li>
+<li><strong>Versión mínima.</strong> Por seguridad, podemos pedirte que actualices la app para seguir usándola. Si tu versión queda desactualizada, verás un aviso antes de continuar.</li>
 </ul>
+
 <hr />
-<h2>10. Limitación de responsabilidad</h2>
-<p>Antójate se ofrece <strong>"tal cual"</strong>: una herramienta de cocina de uso
-personal, gratuita o de bajo costo. Esta sección pone ese contexto en
-reglas claras:</p>
+<h2 id="s10">10. Límites de nuestra responsabilidad</h2>
+<p>Antójate se entrega <strong>"tal cual"</strong>: es una herramienta de cocina de uso personal, gratuita o de bajo costo, y no prometemos que sea perfecta. Por eso:</p>
 <ul>
-<li><strong>Cobros erróneos</strong>: si detectas un cobro incorrecto de tu suscripción,
-  escríbenos. Lo revisamos junto a Google Play y, si el error es efectivo,
-  tienes derecho a la <strong>devolución de lo cobrado en exceso</strong>. Ese reembolso
-  es el remedio que corresponde a un error de cobro.</li>
-<li><strong>No respondemos por daños indirectos</strong>: lucro cesante, pérdida de
-  oportunidades, o perjuicios derivados del mal uso de la app o de las
-  recetas (ver sección 5).</li>
-<li><strong>Tope de responsabilidad</strong>: nuestra responsabilidad total frente a ti,
-  por el conjunto de reclamos relacionados con Antójate, se limita al
-  <strong>monto que nos hayas pagado en los 12 meses anteriores</strong> al hecho que
-  origina el reclamo. Si usas el plan gratuito, se limita a restablecerte
-  el servicio.</li>
+<li><strong>Cobros erróneos:</strong> si ves un cobro incorrecto, escríbenos. Lo revisamos con Google Play y, si hubo un error, te devolvemos lo cobrado de más.</li>
+<li><strong>No respondemos por daños indirectos,</strong> como ganancias que dejaste de recibir, oportunidades perdidas o perjuicios por mal uso de la app o de las recetas.</li>
+<li><strong>Tope:</strong> nuestra responsabilidad total contigo, por todos los reclamos relacionados con Antójate, llega como máximo a lo que nos pagaste en los 12 meses anteriores al hecho que reclamas. Si usas el plan gratuito, se limita a restablecerte el servicio.</li>
 </ul>
-<p><strong>Nada de lo anterior limita los derechos que la Ley 19.496 (protección al
-consumidor) te reconoce como irrenunciables</strong>, ni nuestra responsabilidad
-por dolo o culpa grave.</p>
+<p><strong>Nada de esta sección quita los derechos que la Ley 19.496 de Protección al Consumidor te da y que no se pueden renunciar</strong>, ni nos libra de responder si actuamos con mala intención o con un descuido grave.</p>
+
 <hr />
-<h2>11. Cambios en estos términos</h2>
-<p>Si actualizamos estos términos, te avisaremos dentro de la app antes de que entren en vigor. Si no estás de acuerdo, puedes borrar tu cuenta.</p>
+<h2 id="s11">11. Cambios en estos términos</h2>
+<ul>
+<li>Si actualizamos estos términos, te avisaremos dentro de la app antes de que rijan, y por email cuando el cambio sea importante.</li>
+<li>Para cambios <strong>importantes</strong>, te avisaremos con al menos 15 días de anticipación y te pediremos aceptar la nueva versión dentro de la app para seguir usándola.</li>
+<li>Para cambios <strong>menores</strong> (como correcciones de redacción), seguir usando Antójate significa que los aceptas.</li>
+<li>Si no estás de acuerdo, puedes borrar tu cuenta y cancelar tu suscripción en Google Play.</li>
+</ul>
+<p>Guardamos las versiones anteriores de estos términos y, si las pides, te las enviamos.</p>
+
 <hr />
-<h2>12. Ley aplicable y resolución de disputas</h2>
-<p>Estos términos se rigen por la <strong>legislación de Chile</strong>.</p>
-<p>Si tienes un problema con Antójate, este es el camino, en orden:</p>
-<ol>
-<li><strong>Diálogo directo</strong>: escríbenos a hola.antojate@gmail.com. Respondemos
-   en máximo 7 días hábiles y la gran mayoría de los problemas se resuelve acá.</li>
-<li><strong>Mediación</strong>: si en 30 días no llegamos a acuerdo, cualquiera de las
-   partes puede proponer una mediación voluntaria (por ejemplo, ante el
-   SERNAC si actúas como consumidor).</li>
-<li><strong>Arbitraje o tribunales</strong>: si la mediación tampoco lo resuelve, la
-   disputa podrá someterse a <strong>arbitraje en Santiago de Chile</strong> si ambas
-   partes lo acuerdan por escrito; en caso contrario, será competencia de
-   los <strong>tribunales ordinarios de Santiago de Chile</strong>.</li>
-</ol>
-<p>Si actúas como consumidor, conservas siempre las instancias que la Ley
-19.496 pone a tu disposición (incluido el SERNAC y el juzgado de policía
-local que corresponda).</p>
+<h2 id="s12">12. Ley aplicable y reclamos</h2>
+<p>Estos términos se rigen por las <strong>leyes de Chile</strong>.</p>
+<p>Si tienes un problema, escríbenos a <a href="mailto:hola.antojate@gmail.com">hola.antojate@gmail.com</a>. Respondemos en máximo 7 días hábiles y la mayoría de los casos se resuelve ahí.</p>
+<p>Si no quedas conforme, puedes acudir en cualquier momento a los organismos y tribunales que la ley chilena pone a tu disposición, como el SERNAC o el Juzgado de Policía Local que corresponda.</p>
+
 <hr />
-<h2>13. Contacto</h2>
-<p>📧 <strong>hola.antojate@gmail.com</strong></p>
-<p>¿Dudas, problemas, propuestas? Escríbenos. Respondemos en máximo 7 días hábiles.</p>
+<h2 id="s13">13. Otras reglas</h2>
+<ul>
+<li><strong>Un solo acuerdo:</strong> estos Términos y la <a href="/privacidad">Política de Privacidad</a> forman un solo acuerdo entre tú y Antójate. Para comprar Premium también se aplican los términos de Google Play.</li>
+<li><strong>Avisos:</strong> te enviaremos los avisos dentro de la app o al correo de tu cuenta. Mantén tu correo al día.</li>
+<li><strong>Si una cláusula no vale,</strong> el resto de estos términos sigue vigente.</li>
+<li><strong>Traspaso:</strong> podemos transferir Antójate y estos términos a una sociedad que formemos o a quien continúe el proyecto, manteniendo las condiciones de la Política de Privacidad. Te avisaremos dentro de la app.</li>
+<li><strong>No renunciamos a nuestros derechos</strong> por no aplicarlos en un caso puntual.</li>
+</ul>
+
+<hr />
+<h2 id="s14">14. Contacto</h2>
+<p>📧 <a href="mailto:hola.antojate@gmail.com">hola.antojate@gmail.com</a></p>
+<p>¿Dudas, problemas o ideas? Escríbenos. Respondemos en máximo 7 días hábiles.</p>
 <hr />
 <p><em>Gracias por usar Antójate. Cocina con lo que hay.</em></p>
   </div>
-  <div class="foot"><a href="/">antojate.cl</a> · Cocina con lo que hay · hola.antojate@gmail.com</div>
+  <div class="foot"><a href="/">antojate.cl</a> · <a href="/privacidad">Privacidad</a> · hola.antojate@gmail.com</div>
 </body>
 </html>
