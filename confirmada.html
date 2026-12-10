@@ -27,21 +27,24 @@
       border-radius: 20px;
       max-width: 420px;
       width: 100%;
-      padding: 40px 28px;
+      padding: 36px 28px;
       text-align: center;
       box-shadow: 0 8px 28px rgba(50, 130, 70, 0.08);
     }
-    .logo { width: 72px; height: 72px; margin-bottom: 12px; }
-    .check {
-      font-size: 44px;
-      margin: 4px 0 6px;
+    .logo { width: 72px; height: 72px; margin-bottom: 14px; }
+    .icono {
+      width: 64px; height: 64px; border-radius: 32px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px; background: #E6F0E9;
     }
+    .icono.mal { background: #FBEBD9; }
     h1 {
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 26px;
       color: #22201C;
       margin: 6px 0 10px;
       letter-spacing: -0.4px;
+      text-wrap: balance;
     }
     p { font-size: 15px; line-height: 22px; margin: 0 0 10px; color: #55503F; }
     .steps {
@@ -54,20 +57,87 @@
       margin: 18px 0 6px;
       text-align: left;
     }
-    .foot { font-size: 12px; color: #A39B8B; margin-top: 22px; }
+    .btn {
+      display: block;
+      background: #2E7D50;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin: 20px 0 10px;
+    }
+    .btn:focus-visible { outline: 3px solid #9FD8B4; outline-offset: 2px; }
+    .nota { font-size: 13px; line-height: 19px; color: #8A8374; margin: 0; }
+    .ayuda { font-size: 13px; color: #8A8374; margin-top: 16px; }
+    .foot { font-size: 12px; color: #A39B8B; margin-top: 18px; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <div class="card">
     <img class="logo" src="logo.png" alt="Antójate">
-    <div class="check">✅</div>
-    <h1>¡Cuenta confirmada!</h1>
-    <p>Tu correo quedó verificado. Ya está todo listo para cocinar.</p>
-    <div class="steps">
-      <strong>Ahora:</strong> vuelve a la app <strong>Antójate</strong> en tu teléfono y entra con tu correo y contraseña.
+
+    <!-- Confirmada (lo normal) -->
+    <div id="ok">
+      <div class="icono" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2E7D50"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1>¡Cuenta confirmada!</h1>
+      <p>Tu correo quedó verificado.</p>
+      <!-- En un teléfono Android: botón que abre la app -->
+      <div id="telefono" hidden>
+        <a id="abrir" class="btn" href="antojate://">Abrir Antójate</a>
+        <p class="nota">Si no se abre, entra a la app con tu correo y contraseña.</p>
+      </div>
+      <!-- En el computador (o un teléfono sin la app) -->
+      <div id="computador" class="steps">
+        <strong>Ahora:</strong> abre <strong>Antójate</strong> en tu teléfono y entra con tu correo y contraseña.
+      </div>
     </div>
-    <p style="font-size:13px; color:#8A8374; margin-top:12px;">¿Dudas? Escríbenos a hola@antojate.cl</p>
+
+    <!-- El enlace venció o ya se usó -->
+    <div id="vencido" hidden>
+      <div class="icono mal" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#D5642A"/><path d="M12 7v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="#fff"/></svg>
+      </div>
+      <h1>Este enlace ya no sirve</h1>
+      <p>Puede que ya lo hayas usado o que haya vencido.</p>
+      <div class="steps">
+        Entra a <strong>Antójate</strong> con tu correo y contraseña. Si tu cuenta todavía no está confirmada, la app te deja pedir otro correo.
+      </div>
+      <a id="abrir2" class="btn" href="antojate://" hidden>Abrir Antójate</a>
+    </div>
+
+    <p class="ayuda">¿Dudas? Escríbenos a hola@antojate.cl</p>
     <div class="foot">Antójate · Cocina con lo que hay</div>
   </div>
+  <script>
+    // 10-dic: la página sabe si el enlace sirvió y, en Android, abre la app.
+    // El código que manda Supabase solo sirve en el teléfono donde se creó la
+    // cuenta (lo canjea la app); en cualquier otro lado no hace nada.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+      var error = q.get('error') || h.get('error') || q.get('error_code') || h.get('error_code');
+      var code = q.get('code');
+      var android = /Android/i.test(navigator.userAgent);
+      // Nada de códigos ni tokens a la vista en la barra de direcciones.
+      if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+      if (error) {
+        document.title = 'Enlace vencido — Antójate';
+        document.getElementById('ok').hidden = true;
+        document.getElementById('vencido').hidden = false;
+        if (android) document.getElementById('abrir2').hidden = false;
+        return;
+      }
+      if (android) {
+        if (code) document.getElementById('abrir').href = 'antojate://auth/callback?code=' + encodeURIComponent(code);
+        document.getElementById('telefono').hidden = false;
+        document.getElementById('computador').hidden = true;
+      }
+    })();
+  </script>
 </body>
 </html>
